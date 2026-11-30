@@ -67,6 +67,11 @@
     <Import Include="System.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
     <Compile Include="Program.vb" />
     <Compile Include="DatabaseModule.vb" />
     <Compile Include="frmLogin.Designer.vb">
@@ -90,6 +95,118 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="frmLogin.resx">
+      <DependentUpon>frmLogin.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMain.resx">
+      <DependentUpon>frmMain.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUsers.resx">
+      <DependentUpon>frmUsers.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bgcom.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %282%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %284%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %285%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %286%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %287%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %288%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\tamanapls.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %289%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %2810%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %2811%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %2810%291.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %289%291.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\tamanapls1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %288%291.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %287%291.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %286%291.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %285%291.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %284%291.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %283%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %282%291.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %281%291.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %2812%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %2813%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %2814%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %2815%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %2816%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Untitled Design %2817%29.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>
