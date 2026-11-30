@@ -10,12 +10,18 @@ A **VB.NET Windows Forms** desktop application connected to **XAMPP (MySQL)** th
   - Verifies staff/admin credentials against the MySQL `users` table
   - **Show / Hide Password** toggle (`CheckBox`)
   - Clean session reset when logging out and returning from the dashboard
-- **Computer Station Management (`frmMain`)**
-  - **Create**: Add new computer stations with PC Name, PC Type (`Regular` / `VIP`), Hourly Rate, Status, Customer Name, and Gaming Headset option
-  - **Read & Search**: View all records in a `DataGridView`, search by PC name/type/status/customer, or filter by **Available Only**
+- **Computer Station & Customer Time Management (`frmMain`)**
+  - **Base Hourly Pricing**: Selecting **Regular** auto-fills `20.00/hr` and **VIP** auto-fills `35.00/hr`
+  - **Add Customer Time (`H:MM` & `+1 Hr`)**: Staff can type time as `H:MM` (e.g. `1:30`, `0:45`) or hours (e.g. `2`, `1.5`), or click **`+1 Hr`** to add 1 hour to a selected PC — live-calculating `Total Amount = (Minutes / 60) × Rate/Hr` (e.g., `1:30` at `20.00/hr` = `30.00`) and saving directly to MySQL
+  - **Open Time (`Open Time`, `Consumed`, & `End / Bill`)**: Check **`Open Time`** to start an unlimited session recorded from `NOW()`; the table shows `Time = Open` alongside a dedicated **`Consumed`** (`H:MM`) column and live **`Total`**. Clicking **`+1 Hr`** on an Open Time PC adds 1 hour to consumed time for quick testing/adjustments, and **`End / Bill`** stops the clock, finalizes the amount due, and frees the PC
+- **Admin Account Management (`frmUsers`)**
+  - Accessible via **Manage Accounts** on `frmMain` when logged in as **Admin** (hidden for `Staff`)
+  - Full CRUD for Staff accounts (`Add Staff`, `Update`, `Delete`, `Search`, `Refresh`) with a safeguard preventing deletion of the currently logged-in account
+  - **Create**: Add new computer stations with PC Name, PC Type (`Regular` / `VIP`), Base Rate/Hr, Hours, Total Amount, Status, Customer Name, and Gaming Headset option
+  - **Read & Search**: View all records (including Hours & Total) in a `DataGridView`, search by PC name/type/status/customer, or filter by **Available Only**
   - **Update**: Click any row in the table to load its details into the form and save edits to MySQL
   - **Delete**: Remove selected computer stations with confirmation prompt
-  - **Session Activity Log**: Real-time `ListBox` log of login and CRUD actions during the session
+  - **Session Activity Log**: Real-time `ListBox` log of login, add-time, and CRUD actions during the session
   - **Logout**: Clears the active user session and returns to `frmLogin`
 
 ---
@@ -60,7 +66,11 @@ Defined in [`database/computer_cafe_db.sql`](database/computer_cafe_db.sql):
    - `pc_id` (`INT`, Primary Key, Auto Increment)
    - `pc_name` (`VARCHAR(50)`, Unique)
    - `pc_type` (`VARCHAR(20)` — `Regular` / `VIP`)
-   - `hourly_rate` (`DECIMAL(10,2)`)
+   - `hourly_rate` (`DECIMAL(10,2)` — Base price per hour: `20.00` Regular / `35.00` VIP)
+   - `hours` (`VARCHAR(10)` — Customer time in `H:MM` format, e.g. `'1:30'`)
+   - `is_open_time` (`TINYINT(1)` — `1` = Open Time active, `0` = Fixed Time)
+   - `start_time` (`DATETIME` — Timestamp when Open Time started)
+   - `total_amount` (`DECIMAL(10,2)` — Computed `(minutes / 60) * hourly_rate`)
    - `status` (`VARCHAR(20)` — `Available` / `In Use` / `Maintenance`)
    - `customer_name` (`VARCHAR(100)`)
    - `has_headset` (`TINYINT(1)` — `1` = Yes, `0` = No)
@@ -118,7 +128,9 @@ ComputerCafeSystem/
     ├── frmLogin.vb
     ├── frmLogin.Designer.vb
     ├── frmMain.vb
-    └── frmMain.Designer.vb
+    ├── frmMain.Designer.vb
+    ├── frmUsers.vb
+    └── frmUsers.Designer.vb
 ```
 
 ---
