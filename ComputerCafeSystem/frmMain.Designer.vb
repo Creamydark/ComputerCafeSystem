@@ -96,7 +96,7 @@ Partial Class frmMain
         '
         'grpPCDetails
         '
-        Me.grpPCDetails.BackColor = System.Drawing.Color.DimGray
+        Me.grpPCDetails.BackColor = System.Drawing.Color.Transparent
         Me.grpPCDetails.Controls.Add(Me.btnClear)
         Me.grpPCDetails.Controls.Add(Me.btnDelete)
         Me.grpPCDetails.Controls.Add(Me.btnUpdate)
@@ -350,7 +350,7 @@ Partial Class frmMain
         '
         'grpActivityLog
         '
-        Me.grpActivityLog.BackColor = System.Drawing.Color.DimGray
+        Me.grpActivityLog.BackColor = System.Drawing.Color.Transparent
         Me.grpActivityLog.Controls.Add(Me.lstLogs)
         Me.grpActivityLog.Font = New System.Drawing.Font("Franklin Gothic Medium", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.grpActivityLog.ForeColor = System.Drawing.Color.White
@@ -373,7 +373,7 @@ Partial Class frmMain
         '
         'grpRecords
         '
-        Me.grpRecords.BackColor = System.Drawing.Color.White
+        Me.grpRecords.BackColor = System.Drawing.Color.Transparent
         Me.grpRecords.Controls.Add(Me.dgvComputers)
         Me.grpRecords.Controls.Add(Me.btnRefresh)
         Me.grpRecords.Controls.Add(Me.btnSearch)
@@ -381,7 +381,7 @@ Partial Class frmMain
         Me.grpRecords.Controls.Add(Me.txtSearch)
         Me.grpRecords.Controls.Add(Me.lblSearch)
         Me.grpRecords.Font = New System.Drawing.Font("Franklin Gothic Medium", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.grpRecords.ForeColor = System.Drawing.Color.Black
+        Me.grpRecords.ForeColor = System.Drawing.Color.White
         Me.grpRecords.Location = New System.Drawing.Point(346, 66)
         Me.grpRecords.Name = "grpRecords"
         Me.grpRecords.Size = New System.Drawing.Size(600, 583)

@@ -2,8 +2,12 @@ Imports MySql.Data.MySqlClient
 
 Public Class frmUsers
     Private _selectedUserId As Integer = -1
+    Private _selectedRole As String = String.Empty
 
     Private Sub frmUsers_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.BackgroundImage = Global.ComputerCafeSystem.My.Resources.Resources.Untitled_Design__17_
+        Me.BackgroundImageLayout = ImageLayout.Stretch
+        DatabaseModule.ApplyRogTheme(Me)
         LoadUsers()
     End Sub
 
@@ -43,9 +47,11 @@ Public Class frmUsers
 
     Private Sub ClearFields()
         _selectedUserId = -1
+        _selectedRole = String.Empty
         txtUsername.Clear()
         txtPassword.Clear()
         chkShowPassword.Checked = False
+        btnDelete.Enabled = True
         dgvUsers.ClearSelection()
         txtUsername.Focus()
     End Sub
@@ -54,7 +60,6 @@ Public Class frmUsers
         txtPassword.UseSystemPasswordChar = Not chkShowPassword.Checked
     End Sub
 
-    ' CREATE Staff Account
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         If Not ValidateInputs() Then Return
 
@@ -77,7 +82,6 @@ Public Class frmUsers
         End Try
     End Sub
 
-    ' UPDATE Account
     Private Sub btnUpdate_Click(sender As Object, e As EventArgs) Handles btnUpdate.Click
         If _selectedUserId <= 0 Then
             MessageBox.Show("Please select an account from the table first.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -106,10 +110,14 @@ Public Class frmUsers
         End Try
     End Sub
 
-    ' DELETE Account
     Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
         If _selectedUserId <= 0 Then
             MessageBox.Show("Please select an account from the table to delete.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Return
+        End If
+
+        If String.Equals(_selectedRole, "Admin", StringComparison.OrdinalIgnoreCase) Then
+            MessageBox.Show("Admin accounts cannot be deleted. You can only update them.", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Return
         End If
 
@@ -143,8 +151,10 @@ Public Class frmUsers
 
         Dim row As DataGridViewRow = dgvUsers.Rows(e.RowIndex)
         _selectedUserId = Convert.ToInt32(row.Cells("ID").Value)
+        _selectedRole = row.Cells("Role").Value.ToString()
         txtUsername.Text = row.Cells("Username").Value.ToString()
         txtPassword.Text = row.Cells("Password").Value.ToString()
+        btnDelete.Enabled = Not String.Equals(_selectedRole, "Admin", StringComparison.OrdinalIgnoreCase)
     End Sub
 
     Private Sub btnSearch_Click(sender As Object, e As EventArgs) Handles btnSearch.Click

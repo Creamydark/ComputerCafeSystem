@@ -87,6 +87,7 @@ Partial Class frmUsers
         'btnClear
         '
         Me.btnClear.Font = New System.Drawing.Font("Constantia", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnClear.ForeColor = System.Drawing.Color.DimGray
         Me.btnClear.Location = New System.Drawing.Point(150, 184)
         Me.btnClear.Name = "btnClear"
         Me.btnClear.Size = New System.Drawing.Size(122, 34)
@@ -97,6 +98,7 @@ Partial Class frmUsers
         'btnDelete
         '
         Me.btnDelete.Font = New System.Drawing.Font("Constantia", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnDelete.ForeColor = System.Drawing.Color.DimGray
         Me.btnDelete.Location = New System.Drawing.Point(16, 184)
         Me.btnDelete.Name = "btnDelete"
         Me.btnDelete.Size = New System.Drawing.Size(122, 34)
@@ -107,6 +109,7 @@ Partial Class frmUsers
         'btnUpdate
         '
         Me.btnUpdate.Font = New System.Drawing.Font("Constantia", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnUpdate.ForeColor = System.Drawing.Color.DimGray
         Me.btnUpdate.Location = New System.Drawing.Point(150, 140)
         Me.btnUpdate.Name = "btnUpdate"
         Me.btnUpdate.Size = New System.Drawing.Size(122, 34)
@@ -117,6 +120,7 @@ Partial Class frmUsers
         'btnAdd
         '
         Me.btnAdd.Font = New System.Drawing.Font("Constantia", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnAdd.ForeColor = System.Drawing.Color.DimGray
         Me.btnAdd.Location = New System.Drawing.Point(16, 140)
         Me.btnAdd.Name = "btnAdd"
         Me.btnAdd.Size = New System.Drawing.Size(122, 34)
@@ -205,6 +209,7 @@ Partial Class frmUsers
         'btnRefresh
         '
         Me.btnRefresh.Font = New System.Drawing.Font("Constantia", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnRefresh.ForeColor = System.Drawing.Color.DimGray
         Me.btnRefresh.Location = New System.Drawing.Point(376, 24)
         Me.btnRefresh.Name = "btnRefresh"
         Me.btnRefresh.Size = New System.Drawing.Size(84, 28)
@@ -215,6 +220,7 @@ Partial Class frmUsers
         'btnSearch
         '
         Me.btnSearch.Font = New System.Drawing.Font("Constantia", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSearch.ForeColor = System.Drawing.Color.DimGray
         Me.btnSearch.Location = New System.Drawing.Point(285, 24)
         Me.btnSearch.Name = "btnSearch"
         Me.btnSearch.Size = New System.Drawing.Size(84, 28)

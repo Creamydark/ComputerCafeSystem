@@ -19,6 +19,8 @@ Public Class frmMain
     End Sub
 
     Private Sub frmMain_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        DatabaseModule.ApplyRogTheme(Me)
+        lblTotalAmount.ForeColor = Color.FromArgb(255, 90, 95)
         lblWelcome.Text = String.Format("Computer Cafe System  |  User: {0} ({1})", DatabaseModule.CurrentUsername, DatabaseModule.CurrentUserRole)
         btnManageAccounts.Visible = String.Equals(DatabaseModule.CurrentUserRole, "Admin", StringComparison.OrdinalIgnoreCase)
         cmbStatus.SelectedIndex = 0
@@ -38,7 +40,6 @@ Public Class frmMain
         lstLogs.Items.Insert(0, entry)
     End Sub
 
-    ' Parses time entered as H:MM (e.g. "1:30", "0:45") OR plain/decimal hours (e.g. "2", "1.5")
     Private Function TryParseDuration(input As String, ByRef totalMinutes As Integer) As Boolean
         totalMinutes = 0
         Dim text As String = If(input, String.Empty).Replace("(Open)", "").Trim()
@@ -88,9 +89,6 @@ Public Class frmMain
         End If
     End Sub
 
-    ' ============================================================
-    ' READ: Load computer records into DataGridView
-    ' ============================================================
     Private Sub LoadComputers(Optional searchText As String = "")
         Try
             Dim sql As String =
@@ -176,9 +174,6 @@ Public Class frmMain
         txtPCName.Focus()
     End Sub
 
-    ' ============================================================
-    ' CREATE: Insert a new computer station
-    ' ============================================================
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         Dim rate As Decimal
         Dim totalMinutes As Integer
@@ -217,9 +212,6 @@ Public Class frmMain
         End Try
     End Sub
 
-    ' ============================================================
-    ' UPDATE: Modify the selected computer station
-    ' ============================================================
     Private Sub btnUpdate_Click(sender As Object, e As EventArgs) Handles btnUpdate.Click
         If _selectedPcId <= 0 Then
             MessageBox.Show("Please select a computer record from the table first.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -272,9 +264,6 @@ Public Class frmMain
         End Try
     End Sub
 
-    ' ============================================================
-    ' ADD TIME (+1 Hr): Add 1 hour to Fixed Time or Open Time consumed hours
-    ' ============================================================
     Private Sub btnAddTime_Click(sender As Object, e As EventArgs) Handles btnAddTime.Click
         Dim rate As Decimal = 0D
         If Not Decimal.TryParse(txtHourlyRate.Text.Trim(), rate) OrElse rate <= 0D Then
@@ -282,7 +271,6 @@ Public Class frmMain
             txtHourlyRate.Text = rate.ToString("0.00")
         End If
 
-        ' If Open Time is active on a selected PC, shift start_time back by 1 hour to add consumed hours
         If chkOpenTime.Checked Then
             If _selectedPcId <= 0 Then
                 MessageBox.Show("Select an active Open Time PC from the table first.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -345,9 +333,6 @@ Public Class frmMain
         End If
     End Sub
 
-    ' ============================================================
-    ' END / BILL: Stop Open Time and finalize elapsed time & total
-    ' ============================================================
     Private Sub btnEndTime_Click(sender As Object, e As EventArgs) Handles btnEndTime.Click
         If _selectedPcId <= 0 Then
             MessageBox.Show("Please select an Open Time PC from the table.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -402,9 +387,6 @@ Public Class frmMain
         End Try
     End Sub
 
-    ' ============================================================
-    ' DELETE: Remove the selected computer station
-    ' ============================================================
     Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
         If _selectedPcId <= 0 Then
             MessageBox.Show("Please select a computer record from the table to delete.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -433,7 +415,6 @@ Public Class frmMain
         ClearFields()
     End Sub
 
-    ' Populate form inputs when a DataGridView row is clicked
     Private Sub dgvComputers_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvComputers.CellClick
         If e.RowIndex < 0 Then Return
 
@@ -491,7 +472,6 @@ Public Class frmMain
         UpdateTotalPreview()
     End Sub
 
-    ' Automatically apply base hourly price when switching between Regular and VIP
     Private Sub rbRegular_CheckedChanged(sender As Object, e As EventArgs) Handles rbRegular.CheckedChanged
         If _isLoadingRow Then Return
         If rbRegular.Checked Then
@@ -516,7 +496,6 @@ Public Class frmMain
         UpdateTotalPreview()
     End Sub
 
-    ' Search & Filter
     Private Sub btnSearch_Click(sender As Object, e As EventArgs) Handles btnSearch.Click
         LoadComputers(txtSearch.Text)
     End Sub
@@ -531,9 +510,6 @@ Public Class frmMain
         LoadComputers(txtSearch.Text)
     End Sub
 
-    ' ============================================================
-    ' LOGOUT: Clear session and return to Login form
-    ' ============================================================
     Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click
         Dim confirm = MessageBox.Show("Are you sure you want to log out?", "Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
         If confirm <> DialogResult.Yes Then Return
