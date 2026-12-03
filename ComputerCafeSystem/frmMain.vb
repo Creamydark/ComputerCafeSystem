@@ -94,10 +94,9 @@ Public Class frmMain
             Dim sql As String =
                 "SELECT pc_id AS 'ID', pc_name AS 'PC Name', pc_type AS 'Type', " &
                 "hourly_rate AS 'Rate/Hr', " &
-                "CASE WHEN is_open_time = 1 THEN 'Open' ELSE hours END AS 'Time', " &
                 "CASE WHEN is_open_time = 1 AND start_time IS NOT NULL " &
-                "THEN CONCAT(FLOOR(TIMESTAMPDIFF(MINUTE, start_time, NOW()) / 60), ':', LPAD(MOD(TIMESTAMPDIFF(MINUTE, start_time, NOW()), 60), 2, '0')) " &
-                "ELSE '-' END AS 'Consumed', " &
+                "THEN CONCAT(FLOOR(TIMESTAMPDIFF(MINUTE, start_time, NOW()) / 60), ':', LPAD(MOD(TIMESTAMPDIFF(MINUTE, start_time, NOW()), 60), 2, '0'), ' (Open)') " &
+                "ELSE hours END AS 'Time', " &
                 "CASE WHEN is_open_time = 1 AND start_time IS NOT NULL " &
                 "THEN ROUND((TIMESTAMPDIFF(MINUTE, start_time, NOW()) / 60.0) * hourly_rate, 2) " &
                 "ELSE total_amount END AS 'Total', " &
@@ -430,16 +429,14 @@ Public Class frmMain
         txtHourlyRate.Text = Convert.ToDecimal(row.Cells("Rate/Hr").Value).ToString("0.00")
 
         Dim rawTime As String = row.Cells("Time").Value.ToString()
-        Dim rawConsumed As String = row.Cells("Consumed").Value.ToString()
-        Dim isOpen As Boolean = (rawTime = "Open")
+        Dim isOpen As Boolean = rawTime.Contains("(Open)")
         chkOpenTime.Checked = isOpen
         txtHours.Enabled = Not isOpen
         btnAddTime.Enabled = True
         btnEndTime.Enabled = isOpen
 
         Dim mins As Integer = 0
-        Dim timeSource As String = If(isOpen, rawConsumed, rawTime)
-        If TryParseDuration(timeSource, mins) Then
+        If TryParseDuration(rawTime, mins) Then
             txtHours.Text = FormatDuration(mins)
         Else
             txtHours.Text = "0:00"

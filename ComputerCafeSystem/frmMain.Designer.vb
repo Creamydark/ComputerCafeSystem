@@ -74,6 +74,7 @@ Partial Class frmMain
         '
         'btnManageAccounts
         '
+        Me.btnManageAccounts.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnManageAccounts.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.btnManageAccounts.Font = New System.Drawing.Font("Franklin Gothic Medium", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnManageAccounts.Location = New System.Drawing.Point(696, 7)
@@ -85,6 +86,7 @@ Partial Class frmMain
         '
         'btnLogout
         '
+        Me.btnLogout.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnLogout.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.btnLogout.Font = New System.Drawing.Font("Franklin Gothic Medium", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnLogout.Location = New System.Drawing.Point(846, 7)
@@ -350,6 +352,7 @@ Partial Class frmMain
         '
         'grpActivityLog
         '
+        Me.grpActivityLog.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.grpActivityLog.BackColor = System.Drawing.Color.Transparent
         Me.grpActivityLog.Controls.Add(Me.lstLogs)
         Me.grpActivityLog.Font = New System.Drawing.Font("Franklin Gothic Medium", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -363,6 +366,7 @@ Partial Class frmMain
         '
         'lstLogs
         '
+        Me.lstLogs.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) Or System.Windows.Forms.AnchorStyles.Left) Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lstLogs.FormattingEnabled = True
         Me.lstLogs.HorizontalScrollbar = True
         Me.lstLogs.ItemHeight = 16
@@ -373,6 +377,7 @@ Partial Class frmMain
         '
         'grpRecords
         '
+        Me.grpRecords.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) Or System.Windows.Forms.AnchorStyles.Left) Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grpRecords.BackColor = System.Drawing.Color.Transparent
         Me.grpRecords.Controls.Add(Me.dgvComputers)
         Me.grpRecords.Controls.Add(Me.btnRefresh)
@@ -393,6 +398,7 @@ Partial Class frmMain
         '
         Me.dgvComputers.AllowUserToAddRows = False
         Me.dgvComputers.AllowUserToDeleteRows = False
+        Me.dgvComputers.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) Or System.Windows.Forms.AnchorStyles.Left) Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.dgvComputers.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
         Me.dgvComputers.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(224, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(224, Byte), Integer))
         Me.dgvComputers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
@@ -408,6 +414,7 @@ Partial Class frmMain
         '
         'btnRefresh
         '
+        Me.btnRefresh.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnRefresh.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.btnRefresh.Location = New System.Drawing.Point(498, 24)
         Me.btnRefresh.Name = "btnRefresh"
@@ -418,6 +425,7 @@ Partial Class frmMain
         '
         'btnSearch
         '
+        Me.btnSearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnSearch.Location = New System.Drawing.Point(400, 24)
         Me.btnSearch.Name = "btnSearch"
         Me.btnSearch.Size = New System.Drawing.Size(90, 28)
@@ -427,6 +435,7 @@ Partial Class frmMain
         '
         'chkAvailableOnly
         '
+        Me.chkAvailableOnly.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.chkAvailableOnly.AutoSize = True
         Me.chkAvailableOnly.Location = New System.Drawing.Point(272, 29)
         Me.chkAvailableOnly.Name = "chkAvailableOnly"
@@ -437,6 +446,7 @@ Partial Class frmMain
         '
         'txtSearch
         '
+        Me.txtSearch.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtSearch.Location = New System.Drawing.Point(68, 27)
         Me.txtSearch.Name = "txtSearch"
         Me.txtSearch.Size = New System.Drawing.Size(195, 21)
@@ -457,6 +467,7 @@ Partial Class frmMain
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.SystemColors.Window
         Me.BackgroundImage = Global.ComputerCafeSystem.My.Resources.Resources.Untitled_Design__17_
+        Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.ClientSize = New System.Drawing.Size(960, 666)
         Me.Controls.Add(Me.grpRecords)
         Me.Controls.Add(Me.grpActivityLog)
@@ -464,8 +475,9 @@ Partial Class frmMain
         Me.Controls.Add(Me.btnManageAccounts)
         Me.Controls.Add(Me.btnLogout)
         Me.Controls.Add(Me.lblWelcome)
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
-        Me.MaximizeBox = False
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable
+        Me.MaximizeBox = True
+        Me.MinimumSize = New System.Drawing.Size(976, 705)
         Me.Name = "frmMain"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Computer Cafe System - Dashboard"
